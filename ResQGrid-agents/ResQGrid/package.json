@@ -1,0 +1,8 @@
+{
+  "name": "resqgrid-unified-site",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n sync,site,operations,city,admin -c magenta,blue,cyan,green,yellow \"node sync-server.mjs\" \"vite --host 127.0.0.1 --port 5173\" \"npm --prefix apps/operations/ResQGrid-dashboard run dev -- --host 127.0.0.1 --port 5174\" \"npm --prefix apps/city-monitoring/ResQGrid run dev -- --host 127.0.0.1 --port 5175\" \"npm --prefix apps/admin run dev -- --host 127.0.0.1 --port 5176\""
+  },
+  "devDependencies": { "concurrently": "^9.2.1", "vite": "^8.1.5" }
+}

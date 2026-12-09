@@ -1,0 +1,272 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts are loaded via <link> in __root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ResQGrid design system — government emergency operations console. */
+
+@theme inline {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-muted: var(--sidebar-muted);
+
+  --color-status-normal: var(--status-normal);
+  --color-status-warning: var(--status-warning);
+  --color-status-high: var(--status-high);
+  --color-status-critical: var(--status-critical);
+  --color-status-warning-foreground: var(--status-warning-foreground);
+
+  --color-cat-hospital: var(--cat-hospital);
+  --color-cat-water: var(--cat-water);
+  --color-cat-emergency: var(--cat-emergency);
+  --color-cat-fire: var(--cat-fire);
+  --color-cat-police: var(--cat-police);
+  --color-cat-telecom: var(--cat-telecom);
+
+  --shadow-panel: var(--shadow-panel-value);
+  --shadow-float: var(--shadow-float-value);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.967 0.006 250);
+  --foreground: oklch(0.22 0.04 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.04 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 262);
+  --primary: oklch(0.52 0.19 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.945 0.012 252);
+  --secondary-foreground: oklch(0.28 0.05 262);
+  --muted: oklch(0.955 0.008 250);
+  --muted-foreground: oklch(0.52 0.03 258);
+  --accent: oklch(0.94 0.03 255);
+  --accent-foreground: oklch(0.38 0.15 258);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.905 0.012 252);
+  --input: oklch(0.9 0.012 252);
+  --ring: oklch(0.52 0.19 258);
+  --chart-1: oklch(0.52 0.19 258);
+  --chart-2: oklch(0.62 0.16 150);
+  --chart-3: oklch(0.7 0.18 50);
+  --chart-4: oklch(0.82 0.16 90);
+  --chart-5: oklch(0.58 0.22 27);
+
+  --sidebar: oklch(0.22 0.055 262);
+  --sidebar-foreground: oklch(0.92 0.015 255);
+  --sidebar-muted: oklch(0.66 0.04 258);
+  --sidebar-primary: oklch(0.62 0.17 255);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.29 0.06 262);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.32 0.05 262);
+  --sidebar-ring: oklch(0.62 0.17 255);
+
+  --status-normal: oklch(0.62 0.16 150);
+  --status-warning: oklch(0.82 0.16 88);
+  --status-warning-foreground: oklch(0.42 0.1 75);
+  --status-high: oklch(0.69 0.18 48);
+  --status-critical: oklch(0.58 0.22 27);
+
+  --cat-hospital: oklch(0.58 0.2 15);
+  --cat-water: oklch(0.6 0.13 225);
+  --cat-emergency: oklch(0.52 0.19 258);
+  --cat-fire: oklch(0.65 0.19 42);
+  --cat-police: oklch(0.32 0.08 262);
+  --cat-telecom: oklch(0.55 0.11 185);
+
+  --shadow-panel-value: 0 1px 2px oklch(0.22 0.04 262 / 0.05), 0 4px 16px -6px oklch(0.22 0.04 262 / 0.08);
+  --shadow-float-value: 0 8px 28px -8px oklch(0.22 0.04 262 / 0.28);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@utility live-dot {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: pulse-ring 1.6s ease-out infinite;
+  }
+}
+
+/* ---------- Leaflet theming ---------- */
+
+.resq-map {
+  font-family: var(--font-sans);
+  background: var(--muted);
+}
+
+.resq-map .leaflet-tile-pane {
+  filter: saturate(0.85) contrast(1.02);
+}
+
+/* Disaster zones (SVG paths – CSS overrides Leaflet's presentation attributes) */
+.zone { stroke-width: 2; fill-opacity: 0.22; transition: fill-opacity 0.2s; cursor: pointer; }
+.zone:hover { fill-opacity: 0.38; }
+.zone-selected { stroke-width: 3.5; fill-opacity: 0.4; stroke-dasharray: 6 4; }
+.zone-normal { stroke: var(--status-normal); fill: var(--status-normal); }
+.zone-warning { stroke: var(--status-warning); fill: var(--status-warning); }
+.zone-high { stroke: var(--status-high); fill: var(--status-high); }
+.zone-critical { stroke: var(--status-critical); fill: var(--status-critical); }
+
+/* Area labels (sit on the north edge of each zone) */
+.zone-label-marker { background: transparent; border: none; }
+.zone-label {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-float-value);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.label-s .zone-label { bottom: auto; top: 2px; }
+.label-e .zone-label { bottom: auto; top: 0; left: 4px; transform: translateY(-50%); }
+.zone-label-dot { width: 7px; height: 7px; border-radius: 9999px; flex: none; }
+.zone-dot-normal { background: var(--status-normal); }
+.zone-dot-warning { background: var(--status-warning); }
+.zone-dot-high { background: var(--status-high); }
+.zone-dot-critical { background: var(--status-critical); }
+
+/* Facility markers */
+.facility-marker { background: transparent; border: none; }
+.facility-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-foreground);
+  border: 2px solid var(--card);
+  box-shadow: var(--shadow-float-value);
+  transition: transform 0.15s;
+}
+.facility-pin:hover { transform: scale(1.15); }
+.facility-pin svg { width: 14px; height: 14px; }
+.facility-pin.is-simulated { border-style: dashed; }
+.pin-hospital { background: var(--cat-hospital); }
+.pin-water { background: var(--cat-water); }
+.pin-emergency { background: var(--cat-emergency); }
+.pin-fire { background: var(--cat-fire); }
+.pin-police { background: var(--cat-police); }
+.pin-telecom { background: var(--cat-telecom); }
+
+.zoom-low .facility-pin { width: 20px; height: 20px; border-width: 1.5px; }
+.zoom-low .facility-pin svg { width: 11px; height: 11px; }
+.zoom-low .landmark-marker { display: none; }
+
+/* Landmarks */
+.landmark-marker { background: transparent; border: none; }
+.landmark-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-6px, -50%);
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--secondary-foreground);
+  text-shadow: 0 0 3px var(--card), 0 0 3px var(--card), 0 0 3px var(--card);
+}
+.landmark-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--secondary-foreground);
+  border: 1.5px solid var(--card);
+  flex: none;
+}
+
+/* Popups */
+.resq-map .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: var(--shadow-float-value);
+  padding: 0;
+}
+.resq-map .leaflet-popup-content { margin: 0; width: 280px !important; font-family: var(--font-sans); }
+.resq-map .leaflet-popup-content p { margin: 0; }
+.resq-map .leaflet-popup-tip { box-shadow: none; }
+.resq-map .leaflet-container a.leaflet-popup-close-button { top: 8px; right: 8px; }
+.resq-map .leaflet-control-attribution { font-size: 10px; }
